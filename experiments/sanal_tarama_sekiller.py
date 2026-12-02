@@ -90,7 +90,7 @@ def main():
     # 15: uctan uca akis (4 panel)
     fig, axs = plt.subplots(1, 4, figsize=(18, 4.6))
     if yeni is not None:
-        axs[0].imshow(cv2.cvtColor(yeni[:, :yeni.shape[1] // 2], cv2.COLOR_BGR2RGB)); axs[0].axis("off")
+        axs[0].imshow(np.clip(np.power(cv2.cvtColor(yeni[:, :yeni.shape[1] // 2], cv2.COLOR_BGR2RGB) / 255.0, 0.55) * 1.15, 0, 1)); axs[0].axis("off")
     axs[0].set_title("1. Kamera görüntüsü + lazer\n(1.461 kare, 3 geçiş)")
     kay = np.load(os.path.join(a.run, "kareler.npz"))
     from processing.triangulation import Triangulator
